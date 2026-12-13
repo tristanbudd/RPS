@@ -138,7 +138,16 @@
       <h2>Password Required</h2>
       <p>This paste is protected. Enter the password to unlock it.</p>
       <form id="password-gate-form" class="modal-form">
-        <input type="password" id="gate-password" class="modal-input" placeholder="Enter password" required autocomplete="current-password"/>
+        <div class="password-field">
+          <input type="password" id="gate-password" class="modal-input" placeholder="Enter password" required autocomplete="current-password"/>
+          <button type="button" class="password-peek" aria-label="Show password" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2"/>
+              <path class="peek-slash" d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+        </div>
         <button type="submit" id="btn-unlock">Unlock</button>
       </form>
     </div>
@@ -154,7 +163,16 @@
       <h2>Set Password</h2>
       <p>Lock this paste with a password. If a password is set, the content is encrypted before saving.</p>
       <form id="password-setter-form" class="modal-form">
-        <input type="password" id="setter-password" class="modal-input" placeholder="Enter password" autocomplete="new-password"/>
+        <div class="password-field">
+          <input type="password" id="setter-password" class="modal-input" placeholder="Enter password" autocomplete="new-password"/>
+          <button type="button" class="password-peek" aria-label="Show password" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2"/>
+              <path class="peek-slash" d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+        </div>
         <div class="modal-buttons">
           <button type="submit" id="btn-apply-password">Apply</button>
           <button type="button" id="btn-clear-password" class="sec">Clear</button>

@@ -490,6 +490,43 @@ body.typing #gutter {
   border-color: #1a1a1a; /* Keep input outline black */
 }
 
+/* Password field with visibility toggle */
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field .modal-input {
+  padding-right: 36px;
+}
+
+.modal-card .password-peek {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 4px;
+}
+
+.modal-card .password-peek:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.password-peek[aria-pressed="true"] .peek-slash {
+  display: none;
+}
+
 /* Button styles inside modal */
 .modal-buttons {
   display: flex;

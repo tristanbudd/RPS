@@ -444,6 +444,7 @@ async function loadPaste(id, lang, password = null) {
       // Unhide password gate overlay
       passwordGate.classList.remove('hidden');
       gatePasswordInput.value = '';
+      setPasswordVisible(gatePasswordInput.parentElement, false);
       gatePasswordInput.focus();
 
       if (password) {
@@ -572,6 +573,7 @@ function validatePassword(password) {
 btnPasswordToggle.addEventListener('click', () => {
   if (state.mode !== 'edit') return;
   setterPasswordInput.value = state.currentPassword;
+  setPasswordVisible(setterPasswordInput.parentElement, false);
   passwordSetter.classList.remove('hidden');
   setterPasswordInput.focus();
 });
@@ -618,4 +620,24 @@ passwordGateForm.addEventListener('submit', (e) => {
     return;
   }
   loadPaste(state.pasteId, state.lang, enteredPassword);
+});
+
+/**
+ * Sets whether a password field's value is visible and syncs its peek button.
+ */
+function setPasswordVisible(field, visible) {
+  const input = field.querySelector('input');
+  const peek = field.querySelector('.password-peek');
+  input.type = visible ? 'text' : 'password';
+  peek.setAttribute('aria-pressed', String(visible));
+  peek.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+}
+
+// Toggle password peeking on modal password fields
+document.querySelectorAll('.password-field').forEach((field) => {
+  const input = field.querySelector('input');
+  field.querySelector('.password-peek').addEventListener('click', () => {
+    setPasswordVisible(field, input.type === 'password');
+    input.focus();
+  });
 });
