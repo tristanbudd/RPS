@@ -408,10 +408,10 @@ pub async fn get_metrics(_admin: AdminUser, State(state): State<AppState>) -> im
     // 1. Sysinfo metrics
     let mut sys = System::new();
     sys.refresh_memory();
-    sys.refresh_cpu();
+    sys.refresh_cpu_usage();
     // Tiny sleep to gather accurate CPU usage
     tokio::time::sleep(std::time::Duration::from_millis(100)).await;
-    sys.refresh_cpu();
+    sys.refresh_cpu_usage();
 
     let memory_total_bytes = sys.total_memory();
     let memory_used_bytes = sys.used_memory();
