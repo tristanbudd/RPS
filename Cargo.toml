@@ -24,6 +24,6 @@ rand = "0.10"
 uuid = { version = "1.8", features = ["v4", "serde"] }
 tower = { version = "0.5", features = ["limit"] }
 bcrypt = "0.19"
-magic-crypt = "5.0.1"
+magic-crypt = "6.0.0"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 sysinfo = "0.39"
